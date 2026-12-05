@@ -4,14 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toivo Hirvilammi</title>
-<meta name="description" content="Toivo Hirvilammi – henkilökohtainen sivusto / personal website">
+<meta name="description" content="Toivo Hirvilammi – lääketieteen opiskelija, näyttelijä ja elokuvantekijä. Medical student, actor and filmmaker.">
+<meta name="theme-color" content="#1f3a2f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toivo Hirvilammi">
+<meta property="og:description" content="Lääketieteen opiskelija, näyttelijä ja elokuvantekijä · Medical student, actor and filmmaker">
+<meta property="og:url" content="https://toivohirvilammi.fi/">
+<meta property="og:image" content="https://toivohirvilammi.fi/kansikuva.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://toivohirvilammi.fi/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a2f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='36' fill='%23fff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, warm, personal — a quiet evening by a Finnish lake
-   IDEA: the name itself — Hirvilammi, "moose pond" — as a landscape postcard
-   PICTURE: layered spruce forest, still pond with reflection, a moose at the shore
+/* VOICE: calm, warm, personal — a Finnish summer night
+   IDEA: a personal programme booklet — cover photo, bio, credits, pictures
+   PICTURE: night photo under rowan trees as the full-bleed cover
    COLOUR and TYPE: spruce green ground, lake blue, birch white, lingonberry red accent; Familjen Grotesk + Source Sans 3
    LAYOUT: full-bleed scene hero, then calm bands: about, CV, projects, blog, contact */
 :root{color-scheme:light dark;
@@ -50,6 +59,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
     <a href="#about"><span lang="fi">Minusta</span><span lang="en">About</span></a>
     <a href="#cv">CV</a>
     <a href="#projects"><span lang="fi">Projektit</span><span lang="en">Projects</span></a>
+    <a href="album.html"><span lang="fi">Albumi</span><span lang="en">Album</span></a>
     <a href="#blog"><span lang="fi">Blogi</span><span lang="en">Blog</span></a>
     <a href="#contact"><span lang="fi">Yhteystiedot</span><span lang="en">Contact</span></a>
   </div>
@@ -59,99 +69,85 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 </div></nav>
 
 <style>
-.hero{position:relative;background:linear-gradient(#f3c98b 0%,#e9a07a 28%,#7f8fa6 62%,var(--spruce) 62%);color:#fff;overflow:hidden}
-:root[data-theme=dark] .hero{background:linear-gradient(#1b2340 0%,#33416b 40%,#4b5a80 62%,var(--spruce) 62%)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#1b2340 0%,#33416b 40%,#4b5a80 62%,var(--spruce) 62%)}}
-.hero svg{display:block;width:100%;height:clamp(280px,48vw,520px)}
-.hero .txt{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(20px,4vw,48px);max-width:640px}
+.hero{position:relative;background:#0a120e;color:#fff;overflow:hidden}
+.hero img{display:block;width:100%;height:clamp(340px,62vw,720px);object-fit:cover;object-position:48% 42%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#000b 100%);pointer-events:none}
+.hero .txt{z-index:1;position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(20px,4vw,48px);max-width:640px}
 .hero h1{font-size:clamp(40px,7vw,76px);margin:0 0 .15em;text-shadow:0 2px 18px #0005}
 .hero p{font-size:clamp(17px,2vw,21px);margin:0;color:#eef3ef;text-shadow:0 1px 8px #0006}
 </style>
 <header class="hero" id="top">
-  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8ea0"/><stop offset="1" stop-color="#2a4b58"/></linearGradient>
-      <symbol id="tree" viewBox="0 0 40 100"><path d="M20 0 L34 34 H27 L38 62 H29 L40 92 H0 L11 62 H2 L13 34 H6Z"/><rect x="17" y="90" width="6" height="10"/></symbol>
-      <radialGradient id="sun"><stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#ffd99a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
-    </defs>
-    <circle cx="860" cy="250" r="120" fill="url(#sun)"/>
-    <circle cx="860" cy="250" r="34" fill="#fff1cf"/>
-    <!-- far hills -->
-    <path d="M0 300 Q200 240 400 285 T800 270 T1200 290 V330 H0Z" fill="#6c7d8f" opacity=".7"/>
-    <g fill="#3f5a55" id="far"></g>
-    <g fill="#24413a" id="mid"></g>
-    <!-- pond -->
-    <path d="M0 330 H1200 V520 H0Z" fill="url(#water)"/>
-    <g opacity=".22" transform="translate(0 660) scale(1 -1)"><g fill="#0d1f1a" id="refl"></g></g>
-    <ellipse cx="860" cy="372" rx="26" ry="4" fill="#fff1cf" opacity=".55"/>
-    <ellipse cx="860" cy="392" rx="46" ry="3" fill="#fff1cf" opacity=".3"/>
-    <!-- near shore + moose -->
-    <path d="M560 520 Q700 395 900 380 Q1080 372 1200 360 V520Z" fill="#162b22"/>
-    <g fill="#0e1c17" transform="translate(905 270)">
-      <path d="M10 70 Q12 40 40 36 L110 34 Q140 34 146 52 L150 70 Q150 82 142 84 L142 120 H134 L132 88 H118 L116 120 H108 L106 88 L52 86 L50 120 H42 L40 86 L28 84 L26 120 H18 L16 84 Q8 80 10 70Z"/>
-      <path d="M40 38 Q30 14 18 10 Q4 6 -2 18 L-4 30 Q-2 40 10 42 L20 40 Q26 46 30 52Z"/>
-      <path d="M12 12 Q10 -6 -8 -16 L-4 -4 L-16 -10 L-8 2 L-20 0 L-4 10Z M24 8 Q34 -12 54 -18 L46 -6 L60 -8 L48 2 L60 4 L40 10Z"/>
-    </g>
-    <g fill="#e9eee9"><rect x="140" y="250" width="5" height="120" rx="2"/><rect x="170" y="270" width="4" height="100" rx="2"/></g>
-    <g fill="#2b2b2b"><rect x="141" y="280" width="3" height="2"/><rect x="141" y="320" width="3" height="2"/><rect x="171" y="300" width="2" height="2"/></g>
-  </svg>
+  <img src="kansikuva.jpg" width="2000" height="1500" alt="" fetchpriority="high">
   <div class="txt">
     <h1>Toivo Hirvilammi</h1>
-    <p lang="fi">Projekteja, kirjoituksia ja vähän minusta.</p>
-    <p lang="en">Projects, writing and a little about me.</p>
+    <p lang="fi">Lääketieteen opiskelija, näyttelijä ja elokuvantekijä.</p>
+    <p lang="en">Medical student, actor and filmmaker.</p>
   </div>
 </header>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px);align-items:start}
-.portrait{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--lake),var(--spruce));display:grid;place-items:center;color:#fff;font:700 64px "Familjen Grotesk",sans-serif;box-shadow:0 18px 40px -20px #0006}
+.portrait{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--lake),var(--spruce));display:grid;place-items:center;color:#fff;font:700 64px "Familjen Grotesk",sans-serif;box-shadow:0 18px 40px -20px #0006}
+#about p{max-width:62ch}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:20px 0 0}
 .tags li{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:15px}
-@media(max-width:600px){.about{grid-template-columns:1fr}.portrait{max-width:220px}}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+@media(max-width:600px){.about{grid-template-columns:1fr}.portrait{max-width:260px}}
 </style>
 <section class="band" id="about"><div class="wrap about">
-  <div class="portrait" aria-label="Kuva / Photo">TH</div>
+  <div class="portrait"><img src="profiili.jpg" width="1000" height="1333" alt="Toivo"></div>
   <div>
     <h2><span lang="fi">Moi, olen Toivo</span><span lang="en">Hi, I'm Toivo</span></h2>
-    <p lang="fi">Kirjoita tähän pari lausetta itsestäsi: mitä teet, mistä innostut ja mitä tältä sivulta löytyy. Lyhyt ja omalla äänellä toimii parhaiten.</p>
-    <p lang="en">Write a couple of sentences about yourself here: what you do, what excites you, and what visitors will find on this site. Short and in your own voice works best.</p>
+    <p lang="fi">Opiskelen lääketiedettä Helsingin yliopistossa. Taustani on tuotantotaloudessa Aalto-yliopistossa, ja olen työskennellyt analyytikkona, opettajana ja myynnissä.</p>
+    <p lang="fi">Vapaa-ajalla näyttelen – Lääkiksen speksissä ja indie-elokuvissa – ja tein dokumenttielokuvan <a href="#projects">Dissociative Diaries</a>. Piirrän ja valokuvaan myös; niitä löydät <a href="album.html">albumista</a>.</p>
+    <p lang="en">I study medicine at the University of Helsinki. My background is in Industrial Engineering and Management at Aalto University, and I've worked as an analyst, a teacher and in sales.</p>
+    <p lang="en">In my free time I act – in the Lääkis Speksi and in indie films – and I made the documentary <a href="#projects">Dissociative Diaries</a>. I also draw and take photos; you'll find them in the <a href="album.html">album</a>.</p>
     <ul class="tags">
+      <li lang="fi">Lääketiede</li><li lang="en">Medicine</li>
+      <li lang="fi">Näytteleminen</li><li lang="en">Acting</li>
+      <li lang="fi">Elokuva</li><li lang="en">Film</li>
+      <li lang="fi">Piirtäminen</li><li lang="en">Drawing</li>
       <li lang="fi">Ohjelmointi</li><li lang="en">Programming</li>
-      <li lang="fi">Kiinnostus 2</li><li lang="en">Interest 2</li>
-      <li lang="fi">Kiinnostus 3</li><li lang="en">Interest 3</li>
     </ul>
-    <p class="note" lang="fi">Paikkateksti – vaihda omaksesi. Kuvan tilalle voi laittaa oman valokuvan.</p>
-    <p class="note" lang="en">Placeholder text – replace with your own. The initials box can become your photo.</p>
   </div>
 </div></section>
 
 <style>
 #cv{background:var(--birch)}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.cvblock{margin-bottom:36px}
+.cvblock h3{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--line);margin-bottom:14px}
 .tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 28px 28px}
-.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--lake)}
-.tl .when{font-size:14px;color:var(--soft);white-space:nowrap}
-.cvgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.skills{display:grid;gap:12px}
-.sk span{display:flex;justify-content:space-between;font-size:15px}
-.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--spruce)}
-:root[data-theme=dark] .bar i{background:var(--lake)}
-@media(max-width:700px){.cvgrid{grid-template-columns:1fr}}
+.tl li{position:relative;padding:0 0 20px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--birch);border:3px solid var(--lake)}
+.tl .acting li::before{border-color:var(--berry)}
+.when{font-size:14px;color:var(--soft);white-space:nowrap}
+.tl b{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:18px;line-height:1.25;margin:2px 0}
+.tl .sub{color:var(--soft);font-size:15px}
+.plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plain li{padding-left:16px;position:relative;line-height:1.4}
+.plain li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--lake)}
+.plain .sub{display:block;color:var(--soft);font-size:15px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips2 li{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:15px}
+table.grades{width:100%;border-collapse:collapse;font-size:15px}
+.grades td{padding:6px 0;border-bottom:1px solid var(--line)}.grades td:last-child{text-align:right;white-space:nowrap}
+@media(max-width:760px){.cvgrid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="cv"><div class="wrap">
   <h2>CV</h2>
   <div class="cvgrid">
     <div>
-      <h3><span lang="fi">Kokemus ja koulutus</span><span lang="en">Experience and education</span></h3>
-      <ol class="tl" id="tl"></ol>
+      <div class="cvblock"><h3><span lang="fi">Näyttelijäntyö</span><span lang="en">Acting</span></h3><ol class="tl acting" id="cv-act"></ol></div>
+      <div class="cvblock"><h3><span lang="fi">Koulutus</span><span lang="en">Education</span></h3><ol class="tl" id="cv-edu"></ol></div>
+      <div class="cvblock"><h3><span lang="fi">Työkokemus</span><span lang="en">Work experience</span></h3><ol class="tl" id="cv-work"></ol></div>
     </div>
     <div>
-      <h3><span lang="fi">Taidot</span><span lang="en">Skills</span></h3>
-      <div class="skills" id="skills"></div>
+      <div class="cvblock"><h3><span lang="fi">Luottamustehtävät ja palkinnot</span><span lang="en">Positions and awards</span></h3><ul class="plain" id="cv-awards"></ul></div>
+      <div class="cvblock"><h3><span lang="fi">Taidot</span><span lang="en">Skills</span></h3><ul class="chips2" id="cv-skills"></ul></div>
+      <div class="cvblock"><h3><span lang="fi">Ylioppilastutkinto</span><span lang="en">Matriculation exam</span></h3><table class="grades"><tbody id="cv-yo"></tbody></table></div>
     </div>
   </div>
-  <p class="note" lang="fi">Esimerkkirivit – täytä omat tiedot.</p>
-  <p class="note" lang="en">Example rows – fill in your own details.</p>
 </div></section>
 
 <style>
@@ -159,6 +155,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 .card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0}.card p{margin:0;color:var(--soft)}
 .card a{margin-top:auto;font-weight:600}
+.card .pw{font-size:15px;color:var(--ink)}.pw code{font:600 15px ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--lake) 14%,transparent);padding:2px 8px;border-radius:6px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .chip{align-self:flex-start;font-size:13px;background:color-mix(in srgb,var(--lake) 15%,transparent);color:var(--ink);padding:2px 10px;border-radius:99px}
 </style>
 <section class="band" id="projects"><div class="wrap">
@@ -167,9 +165,30 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 </div></section>
 
 <style>
+.alb{background:#0d1512;color:#e8eee9}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 24px}
+.strip a{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#1a2420}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.strip a:hover img{transform:scale(1.04)}
+.alb .more{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:#fff;color:#0d1512;font-weight:600;text-decoration:none}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alb" id="album"><div class="wrap">
+  <h2><span lang="fi">Albumi</span><span lang="en">Album</span></h2>
+  <div class="strip">
+    <a href="album.html#theatre"><img src="teatteri-3.jpg" alt="" loading="lazy"></a>
+    <a href="album.html#film"><img src="elokuva-1.jpg" alt="" loading="lazy"></a>
+    <a href="album.html#drawing"><img src="piirustus-3.jpg" alt="" loading="lazy"></a>
+    <a href="album.html#life"><img src="arki-2.jpg" alt="" loading="lazy"></a>
+  </div>
+  <a class="more" href="album.html"><span lang="fi">Katso kaikki kuvat →</span><span lang="en">See all photos →</span></a>
+</div></section>
+
+<style>
 #blog{background:var(--birch)}
 .posts{list-style:none;padding:0;margin:0}
 .posts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.empty{color:var(--soft);margin:0}
 .posts time{color:var(--soft);font-size:15px;white-space:nowrap}
 .posts h3{margin:0 0 4px;font-size:20px}.posts p{margin:0;color:var(--soft)}
 @media(max-width:600px){.posts li{grid-template-columns:1fr;gap:2px}}
@@ -177,8 +196,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 <section class="band" id="blog"><div class="wrap">
   <h2><span lang="fi">Blogi</span><span lang="en">Blog</span></h2>
   <ul class="posts" id="posts"></ul>
-  <p class="note" lang="fi">Esimerkkikirjoituksia – korvaa omillasi.</p>
-  <p class="note" lang="en">Example posts – replace with your own.</p>
+  <p class="empty" id="noposts"><span lang="fi">Ensimmäiset kirjoitukset ovat tulossa pian.</span><span lang="en">The first posts are coming soon.</span></p>
 </div></section>
 
 <style>
@@ -191,50 +209,69 @@ footer{background:var(--spruce);color:#a9b8b0;font-size:14px;padding:18px max(5v
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <h2><span lang="fi">Ota yhteyttä</span><span lang="en">Get in touch</span></h2>
-  <p lang="fi">Kiinnostaako yhteistyö tai haluatko vain sanoa moi? Laita viestiä.</p>
-  <p lang="en">Interested in working together, or just want to say hi? Send a message.</p>
+  <p lang="fi">Kiinnostaako yhteistyö, rooli tai projekti? Löydät minut täältä.</p>
+  <p lang="en">Interested in a collaboration, a role or a project? Here's where to find me.</p>
   <ul class="clist">
-    <li><a href="mailto:toivo@toivohirvilammi.fi">toivo@toivohirvilammi.fi</a></li>
-    <li><a href="https://github.com/">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+    <li><a href="https://github.com/tomasfiore">GitHub</a></li>
+    <li><a href="https://filmfreeway.com/DissociativeDiaries">FilmFreeway</a></li>
   </ul>
 </div></section>
 <footer>© <span id="yr"></span> Toivo Hirvilammi · toivohirvilammi.fi</footer>
 
 <script>
 {
-const cv=[
- {w:"2024 –",fi:"Rooli / tehtävänimike",en:"Role / job title",o:{fi:"Yritys tai organisaatio",en:"Company or organisation"}},
- {w:"2021 – 2024",fi:"Aiempi rooli",en:"Previous role",o:{fi:"Yritys",en:"Company"}},
- {w:"2018 – 2021",fi:"Tutkinto / koulutus",en:"Degree / education",o:{fi:"Oppilaitos",en:"School"}}
+const T=(fi,en)=>({fi,en});
+const act=[
+ ["2026",T("Lääkiksen speksi – Renttu","Lääkis Speksi – Renttu"),T("Speksi-teatteri","Speksi theatre")],
+ ["2026",T("Giljotiini","Giljotiini"),T("Indie-elokuva","Indie film")],
+ ["2025",T("Lääkiksen speksi – Otto Dieter-Dupont","Lääkis Speksi – Otto Dieter-Dupont"),T("Speksi-teatteri","Speksi theatre")],
+ ["2025",T("Muiden Helvetti","Muiden Helvetti"),T("Indie-elokuva","Indie film")],
+ ["2025",T("Volter","Volter"),T("Indie-elokuva","Indie film")]
 ];
-const skills=[["JavaScript",80],["HTML & CSS",85],["Python",60],["Git",70]];
+const edu=[
+ ["2024 –",T("Lääketieteen lisensiaatti","Licentiate of Medicine (MD)"),T("Helsingin yliopisto, lääketieteellinen tiedekunta","University of Helsinki, Faculty of Medicine")],
+ ["2020 –",T("Tekniikan kandidaatti, tuotantotalous","BSc, Industrial Engineering and Management"),T("Aalto-yliopisto, Espoo · kandidaatintyö: Autonominen toimija tiimin jäsenenä – tekoälytiimien suorituskyky","Aalto University, Espoo · bachelor's thesis: An autonomous agent as a team member – performance of AI teams")],
+ ["2017 – 2020",T("Ylioppilas","High school diploma"),T("Olarin lukio (matematiikka ja luonnontieteet), Espoo","Olari Upper Secondary School of Mathematics and Natural Sciences, Espoo")],
+ ["2014 – 2017",T("Perusopetus, painotus matematiikka ja fysiikka","Lower secondary school, emphasis on mathematics and physics"),T("Mankkaan koulu, Espoo","Mankkaa School, Espoo")]
+];
+const work=[
+ ["1/2024 – 9/2024",T("Analyytikko","Analyst"),T("RELEX Solutions","RELEX Solutions")],
+ ["2020 –",T("Sijaisopettaja","Substitute teacher"),T("Espoo ja Helsinki","Espoo and Helsinki")],
+ ["2021",T("Assistentti","Teaching assistant"),T("Aalto-yliopisto, Espoo","Aalto University, Espoo")],
+ ["2019",T("Myyntiedustaja","Sales representative"),T("Bookers Oy, Helsinki","Bookers Oy, Helsinki")],
+ ["2018 – 2019",T("Ota-apu-tutor","Ota-apu tutor"),T("Helmet-kirjastot, Espoo","Helmet libraries, Espoo")],
+ ["2018",T("Tutor, 4H-yritys","Tutor, 4H company"),T("Espoo","Espoo")]
+];
+const awards=[
+ [T("Fuksikapteeni ja hallituksen jäsen","Freshman captain and board member"),T("Prodeko ry","Prodeko ry")],
+ [T("Fysiikkaolympialaisten kansallinen finalisti","National Physics Competition finalist"),T("10. sija","10th place")],
+ [T("Techfinland100-stipendi matematiikasta","Techfinland100 stipend for mathematics"),T("118/120 pistettä","118/120 points")],
+ [T("Tilasto-olympialaiset (Tilastokeskus ja Eurostat)","Statistics Olympiad (Statistics Finland and Eurostat)"),T("1. sija ja kansainvälinen 1. sija · 1. sija · 2. sija","1st place and international 1st place · 1st place · 2nd place")]
+];
+const skills=[T("Myyntityö","Sales"),T("Viestintä","Communication"),T("Johtaminen","Leadership"),T("Suunnittelu ja muotoilu","Design"),"Python","Scala","SQL","Excel & XLSTAT","PowerPoint","Adobe Illustrator","Adobe InDesign"];
+const yo=[[T("Äidinkieli (suomi)","Finnish"),"Laudatur"],[T("Englanti","English"),"Laudatur"],[T("Matematiikka","Mathematics"),"Laudatur"],[T("Fysiikka","Physics"),"Laudatur"],[T("Biologia","Biology"),"Laudatur"],[T("Kemia","Chemistry"),"Eximia"],[T("Filosofia","Philosophy"),"Eximia"]];
 const proj=[
- {t:"Unikoodi",chip:"GitHub",fi:"Lisää lyhyt kuvaus projektista: mitä se tekee ja miksi tein sen.",en:"Add a short description: what it does and why you built it.",u:"https://github.com/tomasfiore/Unikoodi",l:{fi:"Katso GitHubissa",en:"View on GitHub"}},
- {t:"toivohirvilammi.fi",chip:"Web",fi:"Tämä sivusto – rakennettu HTML:llä ja CSS:llä.",en:"This website – built with plain HTML and CSS.",u:"#top",l:{fi:"Alkuun",en:"Back to top"}},
- {t:{fi:"Seuraava projekti",en:"Next project"},chip:"…",fi:"Paikka seuraavalle projektillesi.",en:"A spot for your next project.",u:"#contact",l:{fi:"Kerro lisää",en:"Tell me more"}}
+ {t:"Dissociative Diaries",chip:{fi:"Dokumenttielokuva",en:"Documentary"},fi:"Dokumenttielokuvani, katsottavissa FilmFreewayssä.",en:"My documentary film, available to watch on FilmFreeway.",pw:"TomasFiore",u:"https://filmfreeway.com/DissociativeDiaries",l:{fi:"Katso elokuva",en:"Watch the film"}},
+ {t:"Unikoodi",chip:{fi:"Ohjelmointi",en:"Code"},fi:"Ohjelmointiprojekti GitHubissa.",en:"A coding project on GitHub.",u:"https://github.com/tomasfiore/Unikoodi",l:{fi:"Katso GitHubissa",en:"View on GitHub"}}
 ];
-const posts=[
- {d:"2026-12-05",fi:["Uusi sivusto on pystyssä","Miksi tein oman sivun ja mitä tänne on tulossa."],en:["The new site is live","Why I made my own site and what's coming here."]},
- {d:"2026-11-20",fi:["Koodausta iPadilla","Kokemuksia kehittämisestä tabletilla."],en:["Coding on an iPad","Notes on developing from a tablet."]}
-];
+const posts=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const b=(fi,en)=>`<span lang="fi">${esc(fi)}</span><span lang="en">${esc(en)}</span>`;
 const two=x=>typeof x==="string"?esc(x):b(x.fi,x.en);
-document.getElementById("tl").innerHTML=cv.map(c=>`<li><div class="when">${esc(c.w)}</div><h3 style="margin:.2em 0 .1em">${b(c.fi,c.en)}</h3><div>${b(c.o.fi,c.o.en)}</div></li>`).join("");
-document.getElementById("skills").innerHTML=skills.map(([n,v])=>`<div class="sk"><span>${esc(n)}</span><div class="bar"><i style="width:${+v}%"></i></div></div>`).join("");
-document.getElementById("proj").innerHTML=proj.map(p=>`<article class="card"><span class="chip">${esc(p.chip)}</span><h3>${two(p.t)}</h3><p>${b(p.fi,p.en)}</p><a href="${esc(p.u)}">${b(p.l.fi,p.l.en)} →</a></article>`).join("");
+const tl=r=>r.map(([w,t,o])=>`<li>${w?`<div class="when">${esc(w)}</div>`:""}<b>${b(t.fi,t.en)}</b><div class="sub">${b(o.fi,o.en)}</div></li>`).join("");
+document.getElementById("cv-act").innerHTML=tl(act);
+document.getElementById("cv-edu").innerHTML=tl(edu);
+document.getElementById("cv-work").innerHTML=tl(work);
+document.getElementById("cv-awards").innerHTML=awards.map(([t,o])=>`<li>${b(t.fi,t.en)}<span class="sub">${b(o.fi,o.en)}</span></li>`).join("");
+document.getElementById("cv-skills").innerHTML=skills.map(x=>`<li>${two(x)}</li>`).join("");
+document.getElementById("cv-yo").innerHTML=yo.map(([t,g])=>`<tr><td>${b(t.fi,t.en)}</td><td>${esc(g)}</td></tr>`).join("");
+document.getElementById("proj").innerHTML=proj.map(p=>`<article class="card"><span class="chip">${two(p.chip)}</span><h3>${two(p.t)}</h3><p>${b(p.fi,p.en)}</p>${p.pw?`<p class="pw">${b("Salasana","Password")}: <code>${esc(p.pw)}</code></p>`:""}<a href="${esc(p.u)}">${b(p.l.fi,p.l.en)} →</a></article>`).join("");
 const fmt=(d,l)=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(l==="fi"?"fi-FI":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
 document.getElementById("posts").innerHTML=posts.map(p=>`<li><time datetime="${esc(p.d)}">${b(fmt(p.d,"fi"),fmt(p.d,"en"))}</time><div><h3>${b(p.fi[0],p.en[0])}</h3><p>${b(p.fi[1],p.en[1])}</p></div></li>`).join("");
+document.getElementById("noposts").hidden=posts.length>0;
 document.getElementById("yr").textContent=new Date().getFullYear();
 
-// forest
-const forest=(id,n,y,h,seed)=>{let r=seed,out="";const rnd=()=>(r=(r*9301+49297)%233280)/233280;
- for(let i=0;i<n;i++){const x=i*(1240/n)-20+rnd()*20,s=h*(.7+rnd()*.6);out+=`<use href="#tree" x="${x.toFixed(1)}" y="${(y-s).toFixed(1)}" width="${(s*.4).toFixed(1)}" height="${s.toFixed(1)}"/>`}
- return out};
-const far=forest("far",70,320,70,7),mid=forest("mid",44,336,120,3);
-document.getElementById("far").innerHTML=far;document.getElementById("mid").innerHTML=mid;
-document.getElementById("refl").innerHTML=mid;
+
 
 // language
 const set=l=>{document.documentElement.lang=l;document.getElementById("b-fi").setAttribute("aria-pressed",l==="fi");document.getElementById("b-en").setAttribute("aria-pressed",l==="en");try{localStorage.setItem("lang",l)}catch(e){}};
