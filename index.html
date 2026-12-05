@@ -22,7 +22,7 @@
    IDEA: a personal programme booklet — cover photo, bio, credits, pictures
    PICTURE: night photo under rowan trees as the full-bleed cover
    COLOUR and TYPE: spruce green ground, lake blue, birch white, lingonberry red accent; Familjen Grotesk + Source Sans 3
-   LAYOUT: full-bleed scene hero, then calm bands: about, CV, projects, blog, contact */
+   LAYOUT: full-bleed scene hero, then calm bands: about, CV, projects, contact */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6f2,#0f1a16);--ink:light-dark(#14211c,#e6ece7);--soft:light-dark(#4a5a53,#a9b8b0);
 --spruce:light-dark(#1f3a2f,#16291f);--lake:light-dark(#3d6b7e,#2c5566);--birch:light-dark(#ffffff,#18251f);
@@ -60,7 +60,6 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
     <a href="#cv">CV</a>
     <a href="#projects"><span lang="fi">Projektit</span><span lang="en">Projects</span></a>
     <a href="album.html"><span lang="fi">Albumi</span><span lang="en">Album</span></a>
-    <a href="#blog"><span lang="fi">Blogi</span><span lang="en">Blog</span></a>
     <a href="#contact"><span lang="fi">Yhteystiedot</span><span lang="en">Contact</span></a>
   </div>
   <div class="lang" role="group" aria-label="Kieli / Language">
@@ -184,20 +183,6 @@ table.grades{width:100%;border-collapse:collapse;font-size:15px}
   <a class="more" href="album.html"><span lang="fi">Katso kaikki kuvat →</span><span lang="en">See all photos →</span></a>
 </div></section>
 
-<style>
-#blog{background:var(--birch)}
-.posts{list-style:none;padding:0;margin:0}
-.posts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
-.empty{color:var(--soft);margin:0}
-.posts time{color:var(--soft);font-size:15px;white-space:nowrap}
-.posts h3{margin:0 0 4px;font-size:20px}.posts p{margin:0;color:var(--soft)}
-@media(max-width:600px){.posts li{grid-template-columns:1fr;gap:2px}}
-</style>
-<section class="band" id="blog"><div class="wrap">
-  <h2><span lang="fi">Blogi</span><span lang="en">Blog</span></h2>
-  <ul class="posts" id="posts"></ul>
-  <p class="empty" id="noposts"><span lang="fi">Ensimmäiset kirjoitukset ovat tulossa pian.</span><span lang="en">The first posts are coming soon.</span></p>
-</div></section>
 
 <style>
 .contact{background:var(--spruce);color:#eef3ef}
@@ -212,6 +197,7 @@ footer{background:var(--spruce);color:#a9b8b0;font-size:14px;padding:18px max(5v
   <p lang="fi">Kiinnostaako yhteistyö, rooli tai projekti? Löydät minut täältä.</p>
   <p lang="en">Interested in a collaboration, a role or a project? Here's where to find me.</p>
   <ul class="clist">
+    <li><a href="mailto:toivo.rannila@outlook.com">toivo.rannila@outlook.com</a></li>
     <li><a href="https://github.com/tomasfiore">GitHub</a></li>
     <li><a href="https://filmfreeway.com/DissociativeDiaries">FilmFreeway</a></li>
   </ul>
@@ -254,7 +240,7 @@ const proj=[
  {t:"Dissociative Diaries",chip:{fi:"Dokumenttielokuva",en:"Documentary"},fi:"Dokumenttielokuvani, katsottavissa FilmFreewayssä.",en:"My documentary film, available to watch on FilmFreeway.",pw:"TomasFiore",u:"https://filmfreeway.com/DissociativeDiaries",l:{fi:"Katso elokuva",en:"Watch the film"}},
  {t:"Unikoodi",chip:{fi:"Ohjelmointi",en:"Code"},fi:"Ohjelmointiprojekti GitHubissa.",en:"A coding project on GitHub.",u:"https://github.com/tomasfiore/Unikoodi",l:{fi:"Katso GitHubissa",en:"View on GitHub"}}
 ];
-const posts=[];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const b=(fi,en)=>`<span lang="fi">${esc(fi)}</span><span lang="en">${esc(en)}</span>`;
 const two=x=>typeof x==="string"?esc(x):b(x.fi,x.en);
@@ -266,9 +252,6 @@ document.getElementById("cv-awards").innerHTML=awards.map(([t,o])=>`<li>${b(t.fi
 document.getElementById("cv-skills").innerHTML=skills.map(x=>`<li>${two(x)}</li>`).join("");
 document.getElementById("cv-yo").innerHTML=yo.map(([t,g])=>`<tr><td>${b(t.fi,t.en)}</td><td>${esc(g)}</td></tr>`).join("");
 document.getElementById("proj").innerHTML=proj.map(p=>`<article class="card"><span class="chip">${two(p.chip)}</span><h3>${two(p.t)}</h3><p>${b(p.fi,p.en)}</p>${p.pw?`<p class="pw">${b("Salasana","Password")}: <code>${esc(p.pw)}</code></p>`:""}<a href="${esc(p.u)}">${b(p.l.fi,p.l.en)} →</a></article>`).join("");
-const fmt=(d,l)=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(l==="fi"?"fi-FI":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
-document.getElementById("posts").innerHTML=posts.map(p=>`<li><time datetime="${esc(p.d)}">${b(fmt(p.d,"fi"),fmt(p.d,"en"))}</time><div><h3>${b(p.fi[0],p.en[0])}</h3><p>${b(p.fi[1],p.en[1])}</p></div></li>`).join("");
-document.getElementById("noposts").hidden=posts.length>0;
 document.getElementById("yr").textContent=new Date().getFullYear();
 
 
