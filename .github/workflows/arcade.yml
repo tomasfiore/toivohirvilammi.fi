@@ -1,0 +1,77 @@
+# Builds Unit Arcade (github.com/tomasfiore/unikoodi) as a web page with pygbag and
+# publishes it in arcade/play/, so it is served at toivohirvilammi.fi/arcade/play/.
+# Runs when this file changes, by hand (Actions -> Build Unit Arcade -> Run workflow),
+# and once a day, when it rebuilds only if Unikoodi has new commits.
+name: Build Unit Arcade
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/arcade.yml"]
+  schedule:
+    - cron: "23 4 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: tomasfiore/unikoodi
+          path: unikoodi
+
+      - name: Has Unikoodi changed?
+        id: check
+        run: |
+          new=$(git -C unikoodi rev-parse --short HEAD)
+          old=$(cat arcade/play/VERSION 2>/dev/null || true)
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          if [ "$new" = "$old" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "build=no" >> "$GITHUB_OUTPUT"; echo "Unikoodi $new is already published."
+          else
+            echo "build=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.build == 'yes'
+        with:
+          python-version: "3.12"
+
+      - name: Install pygbag and fonts
+        if: steps.check.outputs.build == 'yes'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-dejavu-core
+          python -m pip install --upgrade pip pygbag
+
+      - name: Build the arcade
+        if: steps.check.outputs.build == 'yes'
+        working-directory: unikoodi
+        run: PY=python bash scripts/build_web.sh
+
+      - name: Publish into arcade/play/
+        if: steps.check.outputs.build == 'yes'
+        run: |
+          rm -rf arcade/play
+          mkdir -p arcade/play
+          cp -r unikoodi/build/unit-arcade/. arcade/play/
+          echo "${{ steps.check.outputs.version }}" > arcade/play/VERSION
+          rm -rf unikoodi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arcade/play
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Build Unit Arcade from unikoodi@${{ steps.check.outputs.version }}"
+            git push
+          fi
