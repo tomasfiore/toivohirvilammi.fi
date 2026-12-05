@@ -123,6 +123,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 .when{font-size:14px;color:var(--soft);white-space:nowrap}
 .tl b{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:18px;line-height:1.25;margin:2px 0}
 .tl .sub{color:var(--soft);font-size:15px}
+.tl b a{color:inherit;text-decoration-color:var(--berry);text-underline-offset:3px}.tl .sub a{font-weight:600}
 .plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .plain li{padding-left:16px;position:relative;line-height:1.4}
 .plain li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--lake)}
@@ -212,7 +213,7 @@ const act=[
  ["2026",T("Lääkiksen speksi – Renttu","Lääkis Speksi – Renttu"),T("Speksi-teatteri","Speksi theatre")],
  ["2026",T("Giljotiini","Giljotiini"),T("Indie-elokuva","Indie film")],
  ["2025",T("Lääkiksen speksi – Otto Dieter-Dupont","Lääkis Speksi – Otto Dieter-Dupont"),T("Speksi-teatteri","Speksi theatre")],
- ["2025",T("Muiden Helvetti","Muiden Helvetti"),T("Indie-elokuva","Indie film")],
+ ["2025",T("Muiden Helvetti","Muiden Helvetti"),T("Indie-elokuva","Indie film"),"https://youtu.be/77cVOMjOCqM"],
  ["2025",T("Volter","Volter"),T("Indie-elokuva","Indie film")]
 ];
 const edu=[
@@ -245,7 +246,7 @@ const proj=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const b=(fi,en)=>`<span lang="fi">${esc(fi)}</span><span lang="en">${esc(en)}</span>`;
 const two=x=>typeof x==="string"?esc(x):b(x.fi,x.en);
-const tl=r=>r.map(([w,t,o])=>`<li>${w?`<div class="when">${esc(w)}</div>`:""}<b>${b(t.fi,t.en)}</b><div class="sub">${b(o.fi,o.en)}</div></li>`).join("");
+const tl=r=>r.map(([w,t,o,u])=>`<li>${w?`<div class="when">${esc(w)}</div>`:""}<b>${u?`<a href="${esc(u)}">${b(t.fi,t.en)}</a>`:b(t.fi,t.en)}</b><div class="sub">${b(o.fi,o.en)}${u?` · <a href="${esc(u)}">${b("Katso YouTubessa","Watch on YouTube")} →</a>`:""}</div></li>`).join("");
 document.getElementById("cv-act").innerHTML=tl(act);
 document.getElementById("cv-edu").innerHTML=tl(edu);
 document.getElementById("cv-work").innerHTML=tl(work);
