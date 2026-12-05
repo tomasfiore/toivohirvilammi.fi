@@ -69,8 +69,8 @@ header p{margin:0;color:var(--soft);max-width:60ch}
 </style>
 <header>
   <h1><span lang="fi">Albumi</span><span lang="en">Album</span></h1>
-  <p lang="fi">Kuvia teatterista, elokuvasta, piirustuksia ja arkea.</p>
-  <p lang="en">Pictures from theatre and film, drawings, and everyday life.</p>
+  <p lang="fi">Kuvia teatterista, elokuvasta, piirustuksia, öitä ja arkea.</p>
+  <p lang="en">Pictures from theatre and film, drawings, nights and everyday life.</p>
   <p class="doc"><a href="https://filmfreeway.com/DissociativeDiaries"><span lang="fi">Katso dokumenttielokuvani <b>Dissociative Diaries</b> →</span><span lang="en">Watch my documentary <b>Dissociative Diaries</b> →</span></a> <span class="pw"><span lang="fi">Salasana:</span><span lang="en">Password:</span> TomasFiore</span></p>
   <div class="chips" id="chips" role="group" aria-label="Suodata / Filter"></div>
 </header>
@@ -115,15 +115,18 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding
 
 <script>
 {
-const cats={all:{fi:"Kaikki",en:"All"},theatre:{fi:"Teatteri",en:"Theatre"},film:{fi:"Elokuva",en:"Film"},drawing:{fi:"Piirustukset",en:"Drawings"},life:{fi:"Arki",en:"Everyday"}};
-const alt={theatre:{fi:"Kuva teatteriesityksestä",en:"Photo from a theatre production"},film:{fi:"Kuva elokuvasta",en:"Still from a film"},drawing:{fi:"Lyijykynäpiirustus",en:"Pencil drawing"},life:{fi:"Valokuva",en:"Photograph"}};
+const cats={all:{fi:"Kaikki",en:"All"},theatre:{fi:"Teatteri",en:"Theatre"},film:{fi:"Elokuva",en:"Film"},drawing:{fi:"Piirustukset",en:"Drawings"},night:{fi:"Yö",en:"Night"},life:{fi:"Arki",en:"Everyday"}};
+const alt={theatre:{fi:"Kuva teatteriesityksestä",en:"Photo from a theatre production"},film:{fi:"Kuva elokuvasta",en:"Still from a film"},drawing:{fi:"Lyijykynäpiirustus",en:"Pencil drawing"},night:{fi:"Yövalokuva",en:"Night photograph"},life:{fi:"Valokuva",en:"Photograph"}};
 const pics=[
  ["teatteri-1.jpg","theatre",1066,1600],["teatteri-2.jpg","theatre",1600,1066],["teatteri-4.jpg","theatre",1066,1600],
  ["elokuva-1.jpg","film",1600,1200],["teatteri-3.jpg","theatre",1066,1600],["piirustus-3.jpg","drawing",900,1600],
  ["arki-6.jpg","life",640,640],["elokuva-2.jpg","film",1600,1200],["kulisseissa-1.jpg","life",1066,1600],
  ["piirustus-2.jpg","drawing",900,1600],["arki-2.jpg","life",1200,1600],["teatteri-5.jpg","theatre",385,498],
  ["arki-3.jpg","life",1406,1600],["piirustus-1.jpg","drawing",900,1600],["arki-5.jpg","life",1205,1600],
- ["arki-4.jpg","life",1200,1600],["arki-1.jpg","life",1200,1600]
+ ["arki-4.jpg","life",1200,1600],["arki-1.jpg","life",1200,1600],
+ ["yo-5.jpg","night",1600,1200],["arki-7.jpg","life",1600,1069],["yo-1.jpg","night",1200,1600],
+ ["arki-10.jpg","life",900,1600],["yo-4.jpg","night",1600,1200],["arki-8.jpg","life",1600,1069],
+ ["yo-2.jpg","night",1200,1600],["arki-9.jpg","life",1200,1600],["yo-3.jpg","night",1600,1200]
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
