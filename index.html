@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toivo Hirvilammi</title>
+<meta name="description" content="Toivo Hirvilammi – henkilökohtainen sivusto / personal website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, personal — a quiet evening by a Finnish lake
+   IDEA: the name itself — Hirvilammi, "moose pond" — as a landscape postcard
+   PICTURE: layered spruce forest, still pond with reflection, a moose at the shore
+   COLOUR and TYPE: spruce green ground, lake blue, birch white, lingonberry red accent; Familjen Grotesk + Source Sans 3
+   LAYOUT: full-bleed scene hero, then calm bands: about, CV, projects, blog, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f2,#0f1a16);--ink:light-dark(#14211c,#e6ece7);--soft:light-dark(#4a5a53,#a9b8b0);
+--spruce:light-dark(#1f3a2f,#16291f);--lake:light-dark(#3d6b7e,#2c5566);--birch:light-dark(#ffffff,#18251f);
+--berry:light-dark(#b3263b,#e2566a);--line:light-dark(#d6ddd7,#2a3a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px}
+a{color:var(--lake)}a:focus-visible,button:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+html[lang=fi] [lang=en],html[lang=en] [lang=fi]{display:none!important}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--spruce) 92%,transparent);backdrop-filter:blur(8px);color:#eef3ef}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none;flex-wrap:wrap}
+.logo{font:700 19px "Familjen Grotesk",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{color:#dfe9e3;text-decoration:none;font-size:15px;padding:10px 0}.links a:hover{color:#fff}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:#dfe9e3;font:600 14px inherit;padding:0 14px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--spruce)}
+@media(max-width:600px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Toivo Hirvilammi</a>
+  <div class="links">
+    <a href="#about"><span lang="fi">Minusta</span><span lang="en">About</span></a>
+    <a href="#cv">CV</a>
+    <a href="#projects"><span lang="fi">Projektit</span><span lang="en">Projects</span></a>
+    <a href="#blog"><span lang="fi">Blogi</span><span lang="en">Blog</span></a>
+    <a href="#contact"><span lang="fi">Yhteystiedot</span><span lang="en">Contact</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Kieli / Language">
+    <button id="b-fi" aria-pressed="true">FI</button><button id="b-en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:linear-gradient(#f3c98b 0%,#e9a07a 28%,#7f8fa6 62%,var(--spruce) 62%);color:#fff;overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#1b2340 0%,#33416b 40%,#4b5a80 62%,var(--spruce) 62%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#1b2340 0%,#33416b 40%,#4b5a80 62%,var(--spruce) 62%)}}
+.hero svg{display:block;width:100%;height:clamp(280px,48vw,520px)}
+.hero .txt{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(20px,4vw,48px);max-width:640px}
+.hero h1{font-size:clamp(40px,7vw,76px);margin:0 0 .15em;text-shadow:0 2px 18px #0005}
+.hero p{font-size:clamp(17px,2vw,21px);margin:0;color:#eef3ef;text-shadow:0 1px 8px #0006}
+</style>
+<header class="hero" id="top">
+  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8ea0"/><stop offset="1" stop-color="#2a4b58"/></linearGradient>
+      <symbol id="tree" viewBox="0 0 40 100"><path d="M20 0 L34 34 H27 L38 62 H29 L40 92 H0 L11 62 H2 L13 34 H6Z"/><rect x="17" y="90" width="6" height="10"/></symbol>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#ffd99a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="860" cy="250" r="120" fill="url(#sun)"/>
+    <circle cx="860" cy="250" r="34" fill="#fff1cf"/>
+    <!-- far hills -->
+    <path d="M0 300 Q200 240 400 285 T800 270 T1200 290 V330 H0Z" fill="#6c7d8f" opacity=".7"/>
+    <g fill="#3f5a55" id="far"></g>
+    <g fill="#24413a" id="mid"></g>
+    <!-- pond -->
+    <path d="M0 330 H1200 V520 H0Z" fill="url(#water)"/>
+    <g opacity=".22" transform="translate(0 660) scale(1 -1)"><g fill="#0d1f1a" id="refl"></g></g>
+    <ellipse cx="860" cy="372" rx="26" ry="4" fill="#fff1cf" opacity=".55"/>
+    <ellipse cx="860" cy="392" rx="46" ry="3" fill="#fff1cf" opacity=".3"/>
+    <!-- near shore + moose -->
+    <path d="M560 520 Q700 395 900 380 Q1080 372 1200 360 V520Z" fill="#162b22"/>
+    <g fill="#0e1c17" transform="translate(905 270)">
+      <path d="M10 70 Q12 40 40 36 L110 34 Q140 34 146 52 L150 70 Q150 82 142 84 L142 120 H134 L132 88 H118 L116 120 H108 L106 88 L52 86 L50 120 H42 L40 86 L28 84 L26 120 H18 L16 84 Q8 80 10 70Z"/>
+      <path d="M40 38 Q30 14 18 10 Q4 6 -2 18 L-4 30 Q-2 40 10 42 L20 40 Q26 46 30 52Z"/>
+      <path d="M12 12 Q10 -6 -8 -16 L-4 -4 L-16 -10 L-8 2 L-20 0 L-4 10Z M24 8 Q34 -12 54 -18 L46 -6 L60 -8 L48 2 L60 4 L40 10Z"/>
+    </g>
+    <g fill="#e9eee9"><rect x="140" y="250" width="5" height="120" rx="2"/><rect x="170" y="270" width="4" height="100" rx="2"/></g>
+    <g fill="#2b2b2b"><rect x="141" y="280" width="3" height="2"/><rect x="141" y="320" width="3" height="2"/><rect x="171" y="300" width="2" height="2"/></g>
+  </svg>
+  <div class="txt">
+    <h1>Toivo Hirvilammi</h1>
+    <p lang="fi">Projekteja, kirjoituksia ja vähän minusta.</p>
+    <p lang="en">Projects, writing and a little about me.</p>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px);align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--lake),var(--spruce));display:grid;place-items:center;color:#fff;font:700 64px "Familjen Grotesk",sans-serif;box-shadow:0 18px 40px -20px #0006}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:20px 0 0}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:15px}
+@media(max-width:600px){.about{grid-template-columns:1fr}.portrait{max-width:220px}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div class="portrait" aria-label="Kuva / Photo">TH</div>
+  <div>
+    <h2><span lang="fi">Moi, olen Toivo</span><span lang="en">Hi, I'm Toivo</span></h2>
+    <p lang="fi">Kirjoita tähän pari lausetta itsestäsi: mitä teet, mistä innostut ja mitä tältä sivulta löytyy. Lyhyt ja omalla äänellä toimii parhaiten.</p>
+    <p lang="en">Write a couple of sentences about yourself here: what you do, what excites you, and what visitors will find on this site. Short and in your own voice works best.</p>
+    <ul class="tags">
+      <li lang="fi">Ohjelmointi</li><li lang="en">Programming</li>
+      <li lang="fi">Kiinnostus 2</li><li lang="en">Interest 2</li>
+      <li lang="fi">Kiinnostus 3</li><li lang="en">Interest 3</li>
+    </ul>
+    <p class="note" lang="fi">Paikkateksti – vaihda omaksesi. Kuvan tilalle voi laittaa oman valokuvan.</p>
+    <p class="note" lang="en">Placeholder text – replace with your own. The initials box can become your photo.</p>
+  </div>
+</div></section>
+
+<style>
+#cv{background:var(--birch)}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--lake)}
+.tl .when{font-size:14px;color:var(--soft);white-space:nowrap}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.skills{display:grid;gap:12px}
+.sk span{display:flex;justify-content:space-between;font-size:15px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--spruce)}
+:root[data-theme=dark] .bar i{background:var(--lake)}
+@media(max-width:700px){.cvgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cv"><div class="wrap">
+  <h2>CV</h2>
+  <div class="cvgrid">
+    <div>
+      <h3><span lang="fi">Kokemus ja koulutus</span><span lang="en">Experience and education</span></h3>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div>
+      <h3><span lang="fi">Taidot</span><span lang="en">Skills</span></h3>
+      <div class="skills" id="skills"></div>
+    </div>
+  </div>
+  <p class="note" lang="fi">Esimerkkirivit – täytä omat tiedot.</p>
+  <p class="note" lang="en">Example rows – fill in your own details.</p>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}.card p{margin:0;color:var(--soft)}
+.card a{margin-top:auto;font-weight:600}
+.chip{align-self:flex-start;font-size:13px;background:color-mix(in srgb,var(--lake) 15%,transparent);color:var(--ink);padding:2px 10px;border-radius:99px}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2><span lang="fi">Projektit</span><span lang="en">Projects</span></h2>
+  <div class="cards" id="proj"></div>
+</div></section>
+
+<style>
+#blog{background:var(--birch)}
+.posts{list-style:none;padding:0;margin:0}
+.posts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.posts time{color:var(--soft);font-size:15px;white-space:nowrap}
+.posts h3{margin:0 0 4px;font-size:20px}.posts p{margin:0;color:var(--soft)}
+@media(max-width:600px){.posts li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="blog"><div class="wrap">
+  <h2><span lang="fi">Blogi</span><span lang="en">Blog</span></h2>
+  <ul class="posts" id="posts"></ul>
+  <p class="note" lang="fi">Esimerkkikirjoituksia – korvaa omillasi.</p>
+  <p class="note" lang="en">Example posts – replace with your own.</p>
+</div></section>
+
+<style>
+.contact{background:var(--spruce);color:#eef3ef}
+.contact a{color:#fff}
+.clist{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:20px 0 0}
+.clist a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid #ffffff66;text-decoration:none}
+.clist a:hover{background:#ffffff1a}
+footer{background:var(--spruce);color:#a9b8b0;font-size:14px;padding:18px max(5vw,16px);border-top:1px solid #ffffff22}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2><span lang="fi">Ota yhteyttä</span><span lang="en">Get in touch</span></h2>
+  <p lang="fi">Kiinnostaako yhteistyö tai haluatko vain sanoa moi? Laita viestiä.</p>
+  <p lang="en">Interested in working together, or just want to say hi? Send a message.</p>
+  <ul class="clist">
+    <li><a href="mailto:toivo@toivohirvilammi.fi">toivo@toivohirvilammi.fi</a></li>
+    <li><a href="https://github.com/">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+  </ul>
+</div></section>
+<footer>© <span id="yr"></span> Toivo Hirvilammi · toivohirvilammi.fi</footer>
+
+<script>
+{
+const cv=[
+ {w:"2024 –",fi:"Rooli / tehtävänimike",en:"Role / job title",o:{fi:"Yritys tai organisaatio",en:"Company or organisation"}},
+ {w:"2021 – 2024",fi:"Aiempi rooli",en:"Previous role",o:{fi:"Yritys",en:"Company"}},
+ {w:"2018 – 2021",fi:"Tutkinto / koulutus",en:"Degree / education",o:{fi:"Oppilaitos",en:"School"}}
+];
+const skills=[["JavaScript",80],["HTML & CSS",85],["Python",60],["Git",70]];
+const proj=[
+ {t:"Unikoodi",chip:"GitHub",fi:"Lisää lyhyt kuvaus projektista: mitä se tekee ja miksi tein sen.",en:"Add a short description: what it does and why you built it.",u:"https://github.com/tomasfiore/Unikoodi",l:{fi:"Katso GitHubissa",en:"View on GitHub"}},
+ {t:"toivohirvilammi.fi",chip:"Web",fi:"Tämä sivusto – rakennettu HTML:llä ja CSS:llä.",en:"This website – built with plain HTML and CSS.",u:"#top",l:{fi:"Alkuun",en:"Back to top"}},
+ {t:{fi:"Seuraava projekti",en:"Next project"},chip:"…",fi:"Paikka seuraavalle projektillesi.",en:"A spot for your next project.",u:"#contact",l:{fi:"Kerro lisää",en:"Tell me more"}}
+];
+const posts=[
+ {d:"2026-12-05",fi:["Uusi sivusto on pystyssä","Miksi tein oman sivun ja mitä tänne on tulossa."],en:["The new site is live","Why I made my own site and what's coming here."]},
+ {d:"2026-11-20",fi:["Koodausta iPadilla","Kokemuksia kehittämisestä tabletilla."],en:["Coding on an iPad","Notes on developing from a tablet."]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b=(fi,en)=>`<span lang="fi">${esc(fi)}</span><span lang="en">${esc(en)}</span>`;
+const two=x=>typeof x==="string"?esc(x):b(x.fi,x.en);
+document.getElementById("tl").innerHTML=cv.map(c=>`<li><div class="when">${esc(c.w)}</div><h3 style="margin:.2em 0 .1em">${b(c.fi,c.en)}</h3><div>${b(c.o.fi,c.o.en)}</div></li>`).join("");
+document.getElementById("skills").innerHTML=skills.map(([n,v])=>`<div class="sk"><span>${esc(n)}</span><div class="bar"><i style="width:${+v}%"></i></div></div>`).join("");
+document.getElementById("proj").innerHTML=proj.map(p=>`<article class="card"><span class="chip">${esc(p.chip)}</span><h3>${two(p.t)}</h3><p>${b(p.fi,p.en)}</p><a href="${esc(p.u)}">${b(p.l.fi,p.l.en)} →</a></article>`).join("");
+const fmt=(d,l)=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(l==="fi"?"fi-FI":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
+document.getElementById("posts").innerHTML=posts.map(p=>`<li><time datetime="${esc(p.d)}">${b(fmt(p.d,"fi"),fmt(p.d,"en"))}</time><div><h3>${b(p.fi[0],p.en[0])}</h3><p>${b(p.fi[1],p.en[1])}</p></div></li>`).join("");
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+// forest
+const forest=(id,n,y,h,seed)=>{let r=seed,out="";const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ for(let i=0;i<n;i++){const x=i*(1240/n)-20+rnd()*20,s=h*(.7+rnd()*.6);out+=`<use href="#tree" x="${x.toFixed(1)}" y="${(y-s).toFixed(1)}" width="${(s*.4).toFixed(1)}" height="${s.toFixed(1)}"/>`}
+ return out};
+const far=forest("far",70,320,70,7),mid=forest("mid",44,336,120,3);
+document.getElementById("far").innerHTML=far;document.getElementById("mid").innerHTML=mid;
+document.getElementById("refl").innerHTML=mid;
+
+// language
+const set=l=>{document.documentElement.lang=l;document.getElementById("b-fi").setAttribute("aria-pressed",l==="fi");document.getElementById("b-en").setAttribute("aria-pressed",l==="en");try{localStorage.setItem("lang",l)}catch(e){}};
+let start="fi";try{start=localStorage.getItem("lang")||((navigator.language||"").startsWith("fi")?"fi":"en")}catch(e){}
+set(start);
+document.getElementById("b-fi").addEventListener("click",()=>set("fi"));
+document.getElementById("b-en").addEventListener("click",()=>set("en"));
+}
+</script>
+</body>
+</html>
