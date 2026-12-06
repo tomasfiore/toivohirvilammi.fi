@@ -1,8 +1,9 @@
-# Builds Unit Arcade (github.com/tomasfiore/unikoodi) as a web page with pygbag and
-# publishes it in arcade/play/, so it is served at toivohirvilammi.fi/arcade/play/.
+# Publishes two things from github.com/tomasfiore/unikoodi on this site:
+#   arcade/play/  Unit Arcade, built as a web page with pygbag  -> toivohirvilammi.fi/arcade/play/
+#   viewer/       the static Unit Viewer demo (web/viewer-demo) -> toivohirvilammi.fi/viewer/
 # Runs when this file changes, by hand (Actions -> Build Unit Arcade -> Run workflow),
 # and once a day, when it rebuilds only if Unikoodi has new commits.
-name: Build Unit Arcade
+name: Publish from Unikoodi
 
 on:
   workflow_dispatch:
@@ -58,20 +59,22 @@ jobs:
         working-directory: unikoodi
         run: PY=python bash scripts/build_web.sh
 
-      - name: Publish into arcade/play/
+      - name: Publish into arcade/play/ and viewer/
         if: steps.check.outputs.build == 'yes'
         run: |
-          rm -rf arcade/play
-          mkdir -p arcade/play
+          rm -rf arcade/play viewer
+          mkdir -p arcade/play viewer
           cp -r unikoodi/build/unit-arcade/. arcade/play/
           echo "${{ steps.check.outputs.version }}" > arcade/play/VERSION
+          cp -r unikoodi/web/viewer-demo/. viewer/
+          echo "${{ steps.check.outputs.version }}" > viewer/VERSION
           rm -rf unikoodi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add arcade/play
+          git add arcade/play viewer
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
-            git commit -m "Build Unit Arcade from unikoodi@${{ steps.check.outputs.version }}"
+            git commit -m "Publish Unit Arcade and Viewer from unikoodi@${{ steps.check.outputs.version }}"
             git push
           fi
