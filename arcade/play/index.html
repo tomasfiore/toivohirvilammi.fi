@@ -181,8 +181,6 @@ function show_infobox() {
     <title>Unit Arcade</title>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="height=device-height, initial-scale=1.0">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
@@ -286,9 +284,21 @@ function show_infobox() {
 
     <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
 
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+html, body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+             -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+canvas { touch-action: none; }
+#unit-rotate { display: none; position: fixed; inset: 0; z-index: 1000; background: #090c16; color: #f0d860;
+               font: 600 22px/1.4 sans-serif; align-items: center; justify-content: center; text-align: center; }
+@media (orientation: portrait) and (max-width: 900px) { #unit-rotate { display: flex; } }
+</style>
 </head>
 
 <body>
+<div id="unit-rotate">Turn your phone sideways to play &#x21bb;</div>
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
